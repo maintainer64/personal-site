@@ -1,0 +1,16 @@
+# Explicitly include only build inputs and preserved applications.
+**
+!Dockerfile
+!nginx.conf
+!package.json
+!package-lock.json
+!index.html
+!tsconfig.json
+!vite.config.ts
+!vitest.config.ts
+!src/
+!src/**
+!public/
+!public/**
+!app/
+!app/**

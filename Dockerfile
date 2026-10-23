@@ -1,16 +1,18 @@
-FROM --platform=linux/amd64 docker.io/alpine:latest AS build
-WORKDIR /src
-ENV HUGO_VERSION=0.153.0
-RUN apk add --no-cache git libc6-compat libstdc++ \
-    && wget https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz \
-    && tar -xzf hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz -C /usr/local/bin \
-    && rm hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz
-COPY . /src
-RUN mkdir -p /src/themes/hello-abyss && git clone --depth=1 --branch=master https://github.com/rhazdon/hugo-theme-hello-friend-ng.git /src/themes/hello-abyss
-RUN hugo --minify
+FROM docker.io/node:24-alpine AS build
+WORKDIR /site
+COPY package.json package-lock.json ./
+RUN --mount=type=cache,target=/root/.npm npm ci --no-audit --no-fund
+COPY index.html tsconfig.json vite.config.ts vitest.config.ts ./
+COPY src/ ./src/
+COPY public/ ./public/
+RUN npm test && npm run build
 
-FROM --platform=linux/amd64 docker.io/nginx:alpine
-COPY --from=build /src/public /usr/share/nginx/html
-COPY --from=build /src/app /usr/share/nginx/html/app
+FROM docker.io/nginx:stable-alpine-slim
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /site/dist/ /usr/share/nginx/html/
+# Keep the existing applications independent of the landing page.
+COPY app/ /usr/share/nginx/html/app/
+
 EXPOSE 80
-CMD ["nginx", "-g", "daemon off;"]
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s \
+  CMD wget -q -O /dev/null http://127.0.0.1/healthz || exit 1

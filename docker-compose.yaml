@@ -1,12 +1,9 @@
-version: '3.8'
-
 services:
   nginx:
-    image: docker.io/maintainer64/personal-site-public:latest
-    platform: linux/amd64
+    image: ghcr.io/maintainer64/personal-site:latest
     build:
       context: .
-    container_name: hugo-nginx
+    container_name: personal-site
     ports:
       - "80:80"
     restart: unless-stopped
