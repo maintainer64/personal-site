@@ -1,5 +1,5 @@
 export type Language = 'ru' | 'en';
-export type GameId = 'gwent' | 'planet' | 'throne' | 'azul' | 'farm';
+export type GameId = 'gwent' | 'planet' | 'azul' | 'farm';
 type Localized<T> = Record<Language, T>;
 
 export interface Game {
@@ -35,16 +35,6 @@ export const games: readonly Game[] = [
     coverTitle: 'PLANET X', coverSubtitle: 'THE TRUTH IS OUT THERE', mark: 'II',
   },
   {
-    id: 'throne', url: 'https://throne.gubanov.site/',
-    title: { ru: 'Игра престолов', en: 'A Game of Thrones' },
-    genre: { ru: 'Стратегия и дипломатия', en: 'Strategy & diplomacy' },
-    description: {
-      ru: 'Большие дома, хрупкие союзы и слишком мало доверия. Вестерос ждёт того, кто займёт Железный трон.',
-      en: 'Great houses, fragile alliances, and very little trust. Westeros awaits the one who will claim the Iron Throne.',
-    },
-    coverTitle: 'THRONES', coverSubtitle: 'EVERY ALLIANCE HAS A PRICE', mark: 'III',
-  },
-  {
     id: 'azul', url: 'https://azul.gubanov.site/',
     title: { ru: 'Азул', en: 'Azul' },
     genre: { ru: 'Керамическая мозаика', en: 'Tile drafting' },
@@ -52,7 +42,7 @@ export const games: readonly Game[] = [
       ru: 'Выбирай плитки с фабрик и собирай мозаику. Сыграй спокойную партию с ботом или позови друзей за общий стол.',
       en: 'Draft tiles from the factories and build your mosaic. Play a quiet game against a bot or invite friends to the table.',
     },
-    coverTitle: 'AZUL', coverSubtitle: 'A MOSAIC IN THE MAKING', mark: 'IV',
+    coverTitle: 'AZUL', coverSubtitle: 'A MOSAIC IN THE MAKING', mark: 'III',
   },
   {
     id: 'farm', url: 'https://farm.gubanov.site/',
@@ -62,7 +52,7 @@ export const games: readonly Game[] = [
       ru: 'Выращивай урожай, обустраивай свою ферму и заглядывай в гости к соседям с подарками. Каждый играет в своём темпе.',
       en: 'Grow crops, make the farm your own, and bring gifts when you visit the neighbors. Take it at your own pace.',
     },
-    coverTitle: 'MEADOWBROOK', coverSubtitle: 'A FARM OF YOUR OWN', mark: 'V',
+    coverTitle: 'MEADOWBROOK', coverSubtitle: 'A FARM OF YOUR OWN', mark: 'IV',
   },
 ];
 

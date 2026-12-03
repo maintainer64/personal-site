@@ -32,14 +32,12 @@ describe('game room', () => {
     expect(playLink().getAttribute('href')).toBe('https://gwent.gubanov.site/');
   });
 
-  it('cycles all five games in both directions, updating the link and URL', () => {
+  it('cycles all four games in both directions, updating the link and URL', () => {
     render(() => <App />);
     const next = screen.getByRole('button', { name: 'Следующая игра' });
     fireEvent.click(next);
     expect(playLink().getAttribute('href')).toBe('https://puzzle-planet.gubanov.site/');
     expect(new URL(location.href).searchParams.get('game')).toBe('planet');
-    fireEvent.click(next);
-    expect(playLink().getAttribute('href')).toBe('https://throne.gubanov.site/');
     fireEvent.click(next);
     expect(playLink().getAttribute('href')).toBe('https://azul.gubanov.site/');
     expect(new URL(location.href).searchParams.get('game')).toBe('azul');
@@ -67,9 +65,9 @@ describe('game room', () => {
 
   it('lets visitors select a side box and updates its selected state', () => {
     render(() => <App />);
-    fireEvent.click(screen.getByRole('button', { name: 'Выбрать: Игра престолов' }));
-    expect(screen.getByRole('button', { name: 'Выбрана: Игра престолов' }).getAttribute('aria-pressed')).toBe('true');
-    expect(playLink().getAttribute('href')).toBe('https://throne.gubanov.site/');
+    fireEvent.click(screen.getByRole('button', { name: 'Выбрать: Азул' }));
+    expect(screen.getByRole('button', { name: 'Выбрана: Азул' }).getAttribute('aria-pressed')).toBe('true');
+    expect(playLink().getAttribute('href')).toBe('https://azul.gubanov.site/');
   });
 
   it('translates the selected game, saves language, and retains the selection', () => {
@@ -87,11 +85,11 @@ describe('game room', () => {
 
   it('opens a shared game link and gives its language priority over storage', () => {
     localStorage.setItem('game-room-language', 'ru');
-    history.replaceState(null, '', '/?lang=en&game=throne');
+    history.replaceState(null, '', '/?lang=en&game=azul');
     render(() => <App />);
-    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('A Game of Thrones');
+    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('Azul');
     expect(document.documentElement.lang).toBe('en');
-    expect(screen.getByRole('link', { name: 'Let’s play' }).getAttribute('href')).toBe('https://throne.gubanov.site/');
+    expect(screen.getByRole('link', { name: 'Let’s play' }).getAttribute('href')).toBe('https://azul.gubanov.site/');
   });
 
   it('continues to work if browser storage is blocked or URL values are invalid', () => {

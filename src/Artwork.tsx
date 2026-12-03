@@ -4,7 +4,6 @@ import type { GameId } from './data';
 const skyColors: Record<GameId, readonly [string, string]> = {
   gwent: ['#4d5d3a', '#162c22'],
   planet: ['#304459', '#101e2c'],
-  throne: ['#702d20', '#2c1917'],
   azul: ['#426486', '#13243d'],
   farm: ['#795d39', '#26291c'],
 };
@@ -73,16 +72,6 @@ export default function Artwork(props: { game: GameId }) {
           <path d="m68 128 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#e1dbbf" />
           <path d="M43 185v-13h13m188 100h13v-13" stroke="#8fbdb9" />
           <text x="39" y="161" fill="#b8d1c9" font-size="5" letter-spacing="1.5">SECTOR 09</text><text x="215" y="297" fill="#b8d1c9" font-size="5" letter-spacing="1">UNKNOWN</text>
-        </Match>
-        <Match when={props.game === 'throne'}>
-          <circle cx="150" cy="211" r="85" stroke="#d1a279" stroke-opacity=".2" />
-          <path d="M71 319V180a79 79 0 0 1 158 0v139m-147 0V180a68 68 0 0 1 136 0v139" stroke="#c69a6c" stroke-opacity=".25" />
-          <For each={[-4, -3, -2, -1, 0, 1, 2, 3, 4]}>{i => <g transform={`rotate(${i * 7} 150 307)`}><path d={`m147 ${124 + Math.abs(i) * 9} 3-16 3 16 2 173h-10l2-173Z`} fill={paint('steel')} opacity={.43 + (4 - Math.abs(i)) * .08} /><path d="M141 270h18v4h-18z" fill="#9b8159" /></g>}</For>
-          <path d="m102 263 48-25 48 25v45l-48 24-48-24v-45Z" fill="#281c17" stroke="#a88b59" /><path d="m112 270 38-20 38 20v31l-38 19-38-19v-31Z" fill="#5c3623" stroke="#a88b59" stroke-opacity=".5" />
-          <path d="m120 271 16 11 14-25 14 25 16-11-9 31h-42l-9-31Z" fill={paint('gold')} /><path d="M128 305h44" stroke="#d3b983" stroke-width="3" /><path d="m147 282 3-5 3 5-3 5-3-5Z" fill="#59351e" />
-          <path d="M100 329h100v9H100zm-15 12h130v8H85z" fill="#89724f" /><path d="M110 352h80" stroke="#b39266" stroke-opacity=".5" />
-          <path d="m42 289 12-39 12 39m168-70 12-39 12 39" stroke="#bd6540" stroke-opacity=".4" /><circle cx="54" cy="248" r="3" fill="#e3994e" /><circle cx="246" cy="178" r="3" fill="#e3994e" />
-          <circle cx="54" cy="248" r="9" fill="#e67e3a" opacity=".4" filter={paint('glow')} /><circle cx="246" cy="178" r="9" fill="#e67e3a" opacity=".4" filter={paint('glow')} />
         </Match>
         <Match when={props.game === 'azul'}>
           <circle cx="150" cy="218" r="102" stroke="#b7d2e0" stroke-opacity=".32" />
