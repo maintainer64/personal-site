@@ -107,6 +107,11 @@ export default function App() {
         </div>
 
         <section class="collection" id="collection" aria-label={text().carousel} aria-describedby="carousel-hint" aria-roledescription={language() === 'ru' ? 'карусель' : 'carousel'} onKeyDown={onKeyDown}>
+          <div class="game-index" role="group" aria-label={text().carousel}>
+            <For each={games}>{(item, index) => (
+              <button type="button" classList={{ chosen: index() === active() }} onClick={() => select(index())} aria-pressed={index() === active()}>{item.title[language()]}</button>
+            )}</For>
+          </div>
           <div class="carousel-controls">
             <span class="interaction-hint" id="carousel-hint"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="m5 4-4 4 4 4m14-8 4 4-4 4M1 8h22" fill="none" stroke="currentColor" /></svg><span class="desktop-hint">{text().hint}</span><span class="mobile-hint">{text().mobileHint}</span></span>
             <span class="counter"><span>0{active() + 1}</span> / 0{games.length}</span>
@@ -161,9 +166,6 @@ export default function App() {
             <div class="play-area"><a class="play-button" href={game().url}><span>{text().play}</span><Arrow /></a><span class="play-note"><span class="status-dot" />{text().browser}<span class="note-divider">/</span>{text().noInstall}</span></div>
           </div>
 
-          <div class="game-index" role="group" aria-label={text().carousel}>
-            <For each={games}>{(item, index) => <button classList={{ chosen: index() === active() }} onClick={() => select(index())} aria-pressed={index() === active()}><span class="index-number">0{index() + 1}</span><span>{item.title[language()]}</span><span class="index-symbol" aria-hidden="true">{index() === active() ? '↗' : '+'}</span></button>}</For>
-          </div>
         </section>
       </main>
 
