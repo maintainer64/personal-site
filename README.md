@@ -8,6 +8,8 @@ CSS, без WebGL и тяжёлого 3D-движка. Шрифт с кирил�
 - Гвинт — https://gwent.gubanov.site/
 - Поиск планеты X — https://puzzle-planet.gubanov.site/
 - Игра престолов — https://throne.gubanov.site/
+- Азул — https://azul.gubanov.site/
+- Ферма «Мидоубрук» — https://farm.gubanov.site/
 
 По умолчанию страница на русском. Переключатель RU / EN запоминает выбор;
 `/?lang=en` открывает английскую версию, `/?lang=ru` — русскую.

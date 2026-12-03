@@ -1,5 +1,5 @@
 export type Language = 'ru' | 'en';
-export type GameId = 'gwent' | 'planet' | 'throne';
+export type GameId = 'gwent' | 'planet' | 'throne' | 'azul' | 'farm';
 type Localized<T> = Record<Language, T>;
 
 export interface Game {
@@ -44,12 +44,32 @@ export const games: readonly Game[] = [
     },
     coverTitle: 'THRONES', coverSubtitle: 'EVERY ALLIANCE HAS A PRICE', mark: 'III',
   },
+  {
+    id: 'azul', url: 'https://azul.gubanov.site/',
+    title: { ru: 'Азул', en: 'Azul' },
+    genre: { ru: 'Керамическая мозаика', en: 'Tile drafting' },
+    description: {
+      ru: 'Выбирай плитки с фабрик и собирай мозаику. Сыграй спокойную партию с ботом или позови друзей за общий стол.',
+      en: 'Draft tiles from the factories and build your mosaic. Play a quiet game against a bot or invite friends to the table.',
+    },
+    coverTitle: 'AZUL', coverSubtitle: 'A MOSAIC IN THE MAKING', mark: 'IV',
+  },
+  {
+    id: 'farm', url: 'https://farm.gubanov.site/',
+    title: { ru: 'Ферма «Мидоубрук»', en: 'Meadowbrook Farm' },
+    genre: { ru: 'Уютная ферма', en: 'Cozy farming' },
+    description: {
+      ru: 'Выращивай урожай, обустраивай свою ферму и заглядывай в гости к соседям с подарками. Каждый играет в своём темпе.',
+      en: 'Grow crops, make the farm your own, and bring gifts when you visit the neighbors. Take it at your own pace.',
+    },
+    coverTitle: 'MEADOWBROOK', coverSubtitle: 'A FARM OF YOUR OWN', mark: 'V',
+  },
 ];
 
 const ru = {
   brand: 'Игровая деда', room: 'Личная игровая комната',
   title: 'Вечер свободен.', subtitle: 'Ход — за тобой.',
-  intro: 'Любимые настолки, которые я перенёс в веб. Всё готово к следующей партии.',
+  intro: 'Любимые настолки и уютная ферма. Всё готово к спокойному вечеру.',
   collection: 'Коллекция / 2026', carousel: 'Выбор игры',
   choose: 'Выбрать', selected: 'Выбрана', previous: 'Предыдущая игра', next: 'Следующая игра',
   hint: 'Выбирай игру стрелками', mobileHint: 'Свайпни или нажми на стрелку', play: 'Начать партию',
@@ -64,7 +84,7 @@ export const copy: Record<Language, typeof ru> = {
   en: {
     brand: 'Grandpa’s Game Room', room: 'A personal game room',
     title: 'An evening off.', subtitle: 'Your move.',
-    intro: 'Tabletop favourites I brought to the web. Everything’s set for another round.',
+    intro: 'Tabletop favourites and a cozy farm. Everything’s set for a quiet evening.',
     collection: 'The collection / 2026', carousel: 'Choose a game',
     choose: 'Select', selected: 'Selected', previous: 'Previous game', next: 'Next game',
     hint: 'Use the arrows to choose a game', mobileHint: 'Swipe or tap an arrow', play: 'Let’s play',

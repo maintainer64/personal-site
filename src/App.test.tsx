@@ -32,7 +32,7 @@ describe('game room', () => {
     expect(playLink().getAttribute('href')).toBe('https://gwent.gubanov.site/');
   });
 
-  it('cycles all three games in both directions, updating the link and URL', () => {
+  it('cycles all five games in both directions, updating the link and URL', () => {
     render(() => <App />);
     const next = screen.getByRole('button', { name: 'Следующая игра' });
     fireEvent.click(next);
@@ -41,9 +41,15 @@ describe('game room', () => {
     fireEvent.click(next);
     expect(playLink().getAttribute('href')).toBe('https://throne.gubanov.site/');
     fireEvent.click(next);
+    expect(playLink().getAttribute('href')).toBe('https://azul.gubanov.site/');
+    expect(new URL(location.href).searchParams.get('game')).toBe('azul');
+    fireEvent.click(next);
+    expect(playLink().getAttribute('href')).toBe('https://farm.gubanov.site/');
+    expect(new URL(location.href).searchParams.get('game')).toBe('farm');
+    fireEvent.click(next);
     expect(playLink().getAttribute('href')).toBe('https://gwent.gubanov.site/');
     fireEvent.click(screen.getByRole('button', { name: 'Предыдущая игра' }));
-    expect(playLink().getAttribute('href')).toBe('https://throne.gubanov.site/');
+    expect(playLink().getAttribute('href')).toBe('https://farm.gubanov.site/');
   });
 
   it('supports arrow keys, Home and End from the focused game box', () => {
@@ -52,11 +58,11 @@ describe('game room', () => {
     fireEvent.keyDown(box, { key: 'ArrowRight' });
     expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('Поиск планеты X');
     fireEvent.keyDown(box, { key: 'End' });
-    expect(playLink().getAttribute('href')).toBe('https://throne.gubanov.site/');
+    expect(playLink().getAttribute('href')).toBe('https://farm.gubanov.site/');
     fireEvent.keyDown(box, { key: 'Home' });
     expect(playLink().getAttribute('href')).toBe('https://gwent.gubanov.site/');
     fireEvent.keyDown(box, { key: 'ArrowLeft' });
-    expect(playLink().getAttribute('href')).toBe('https://throne.gubanov.site/');
+    expect(playLink().getAttribute('href')).toBe('https://farm.gubanov.site/');
   });
 
   it('lets visitors select a side box and updates its selected state', () => {

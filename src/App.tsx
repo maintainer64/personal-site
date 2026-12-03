@@ -122,11 +122,12 @@ export default function App() {
                   return (
                     <button
                       class="game-position"
-                      classList={{ 'is-active': offset() === 0 }}
+                      classList={{ 'is-active': offset() === 0, 'is-distant': Math.abs(offset()) > 1 }}
                       data-game={item.id}
                       style={{ '--offset': offset(), '--distance': Math.abs(offset()), '--stack-order': 3 - Math.abs(offset()) } as JSX.CSSProperties}
                       aria-label={`${offset() === 0 ? text().selected : text().choose}: ${item.title[language()]}`}
                       aria-pressed={offset() === 0}
+                      tabIndex={Math.abs(offset()) > 1 ? -1 : undefined}
                       onClick={() => { if (performance.now() > suppressClickUntil) select(index()); }}
                     >
                       <span class="box-shadow" />
