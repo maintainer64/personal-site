@@ -29,23 +29,28 @@ export default function App() {
 
   createEffect(() => {
     document.documentElement.lang = language();
-    document.title = text().seo;
-    document.querySelector('meta[name="description"]')?.setAttribute('content', text().intro);
-    document.querySelector('meta[property="og:title"]')?.setAttribute('content', text().seo);
-    document.querySelector('meta[property="og:description"]')?.setAttribute('content', text().intro);
+    document.title = text().brand;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', text().description);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', text().brand);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', text().description);
     const url = new URL(location.href);
     url.searchParams.set('lang', language());
     url.searchParams.set('game', game().id);
     history.replaceState(null, '', url);
   });
 
-  const onKeyDown: JSX.EventHandler<HTMLElement, KeyboardEvent> = event => {
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
-      event.preventDefault();
       move(event.key === 'ArrowRight' ? 1 : -1);
-    } else if (event.key === 'Home' || event.key === 'End') {
-      event.preventDefault();
+    } else if ((event.key === 'Home' || event.key === 'End') && event.target instanceof Element && event.target.closest('#collection')) {
       select(event.key === 'Home' ? 0 : games.length - 1);
+    } else {
+      return;
+    }
+    event.preventDefault();
+    if (event.target instanceof Element && event.target.matches('.game-position')) {
+      stage?.querySelector<HTMLButtonElement>('.is-active')?.focus({ preventScroll: true });
     }
   };
 
@@ -81,8 +86,14 @@ export default function App() {
     }
   };
 
-  onMount(() => { reducedMotion = matchMedia('(prefers-reduced-motion: reduce)'); });
-  onCleanup(() => cancelAnimationFrame(animationFrame));
+  onMount(() => {
+    reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    document.addEventListener('keydown', onKeyDown);
+  });
+  onCleanup(() => {
+    cancelAnimationFrame(animationFrame);
+    document.removeEventListener('keydown', onKeyDown);
+  });
 
   return (
     <div class="game-room" data-theme={game().id}>
@@ -94,7 +105,9 @@ export default function App() {
           <svg class="brand-symbol" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="m20 3 16 9v16l-16 9-16-9V12l16-9Z" stroke="currentColor" /><path d="m4 12 16 9 16-9M20 21v16M12 8l16 9v16" stroke="currentColor" /><circle cx="20" cy="12" r="2" fill="currentColor" /></svg>
           <span>{text().brand}<span class="brand-period">.</span></span>
         </a>
-        <span class="header-caption"><span class="status-dot" />{text().room}</span>
+        <a class="github-link" href="https://github.com/maintainer64" aria-label="GitHub">
+          GitHub <Arrow />
+        </a>
         <div class="languages" role="group" aria-label={text().language}>
           <For each={['ru', 'en'] as const}>{locale => <button lang={locale} aria-pressed={language() === locale} onClick={() => changeLanguage(locale)}>{locale.toUpperCase()}</button>}</For>
         </div>
@@ -102,37 +115,29 @@ export default function App() {
 
       <main class="frame">
         <div class="intro">
-          <div><p class="eyebrow">{text().collection}</p><h1>{text().title}<br /><span>{text().subtitle}</span></h1></div>
-          <p class="intro-description">{text().intro}<span class="intro-signature">by gubanov<span aria-hidden="true">↙</span></span></p>
+          <h1>{text().title} <span>{text().subtitle}</span></h1>
+          <span class="interaction-hint" id="carousel-hint">
+            <span class="desktop-hint">{text().hint}<kbd aria-hidden="true">←</kbd><kbd aria-hidden="true">→</kbd></span>
+            <span class="mobile-hint">{text().mobileHint} <span aria-hidden="true">↔</span></span>
+          </span>
         </div>
 
-        <section class="collection" id="collection" aria-label={text().carousel} aria-describedby="carousel-hint" aria-roledescription={language() === 'ru' ? 'карусель' : 'carousel'} onKeyDown={onKeyDown}>
-          <div class="game-index" role="group" aria-label={text().carousel}>
-            <For each={games}>{(item, index) => (
-              <button type="button" classList={{ chosen: index() === active() }} onClick={() => select(index())} aria-pressed={index() === active()}>{item.title[language()]}</button>
-            )}</For>
-          </div>
-          <div class="carousel-controls">
-            <span class="interaction-hint" id="carousel-hint"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="m5 4-4 4 4 4m14-8 4 4-4 4M1 8h22" fill="none" stroke="currentColor" /></svg><span class="desktop-hint">{text().hint}</span><span class="mobile-hint">{text().mobileHint}</span></span>
-            <span class="counter"><span>0{active() + 1}</span> / 0{games.length}</span>
-            <span class="keyboard-hint" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd></span>
-          </div>
+        <section class="collection" aria-describedby="carousel-hint" id="collection" aria-label={text().carousel} aria-roledescription={language() === 'ru' ? 'карусель' : 'carousel'}>
           <div class="carousel-viewport">
             <div class="stage" ref={stage} onPointerMove={onPointerMove} onPointerLeave={resetTilt} onPointerCancel={resetTilt} onPointerDown={event => { if (event.isPrimary && event.button === 0) down = { x: event.clientX, y: event.clientY, pointer: event.pointerId }; }} onPointerUp={onPointerUp}>
-              <div class="room-watermark" aria-hidden="true">ONE MORE ROUND</div>
-              <div class="stage-floor" aria-hidden="true"><div class="floor-ring" /><div class="floor-ring second-ring" /></div>
+              <div class="stage-floor" aria-hidden="true" />
               <div class="carousel-world">
                 <For each={games}>{(item, index) => {
                   const offset = () => positionFrom(index(), active());
+                  const distance = () => Math.abs(offset());
                   return (
                     <button
                       class="game-position"
-                      classList={{ 'is-active': offset() === 0, 'is-distant': Math.abs(offset()) > 1 }}
+                      classList={{ 'is-active': offset() === 0 }}
                       data-game={item.id}
-                      style={{ '--offset': offset(), '--distance': Math.abs(offset()), '--stack-order': 3 - Math.abs(offset()) } as JSX.CSSProperties}
+                      style={{ '--offset': offset(), '--distance': distance() }}
                       aria-label={`${offset() === 0 ? text().selected : text().choose}: ${item.title[language()]}`}
                       aria-pressed={offset() === 0}
-                      tabIndex={Math.abs(offset()) > 1 ? -1 : undefined}
                       onClick={() => { if (performance.now() > suppressClickUntil) select(index()); }}
                     >
                       <span class="box-shadow" />
@@ -148,7 +153,6 @@ export default function App() {
                         </span>
                         <span class="box-edge" />
                       </span>
-                      <span class="selection-caption"><span class="selection-dot" />{item.title[language()]}</span>
                     </button>
                   );
                 }}</For>
@@ -160,16 +164,19 @@ export default function App() {
             </div>
           </div>
 
+          <div class="counter" aria-hidden="true">
+            <span>0{active() + 1}</span>
+            <For each={games}>{(_, index) => <i classList={{ current: index() === active() }} />}</For>
+            <span>0{games.length}</span>
+          </div>
+
           <div class="game-detail" aria-live="polite" aria-atomic="true">
             <div class="detail-title"><span class="eyebrow">{game().genre[language()]}</span><h2>{game().title[language()]}</h2></div>
             <p class="detail-description">{game().description[language()]}</p>
-            <div class="play-area"><a class="play-button" href={game().url}><span>{text().play}</span><Arrow /></a><span class="play-note"><span class="status-dot" />{text().browser}<span class="note-divider">/</span>{text().noInstall}</span></div>
+            <a class="play-button" href={game().url}><span>{text().play}</span><Arrow /></a>
           </div>
-
         </section>
       </main>
-
-      <footer class="footer frame"><div><span>{text().author}</span><span class="footer-note">{text().madeWith}</span></div><div class="footer-links"><a href="https://github.com/maintainer64">GitHub ↗</a></div></footer>
     </div>
   );
 }

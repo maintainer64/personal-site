@@ -1,5 +1,5 @@
 export type Language = 'ru' | 'en';
-export type GameId = 'gwent' | 'planet' | 'azul' | 'farm';
+export type GameId = 'gwent' | 'planet' | 'unbrewed';
 type Localized<T> = Record<Language, T>;
 
 export interface Game {
@@ -35,53 +35,41 @@ export const games: readonly Game[] = [
     coverTitle: 'PLANET X', coverSubtitle: 'THE TRUTH IS OUT THERE', mark: 'II',
   },
   {
-    id: 'azul', url: 'https://azul.gubanov.site/',
-    title: { ru: 'Азул', en: 'Azul' },
-    genre: { ru: 'Керамическая мозаика', en: 'Tile drafting' },
+    id: 'unbrewed', url: 'https://unbrewed.gubanov.site/',
+    title: { ru: 'Unbrewed 3D', en: 'Unbrewed 3D' },
+    genre: { ru: 'Тактические дуэли', en: 'Tactical duels' },
     description: {
-      ru: 'Выбирай плитки с фабрик и собирай мозаику. Сыграй спокойную партию с ботом или позови друзей за общий стол.',
-      en: 'Draft tiles from the factories and build your mosaic. Play a quiet game against a bot or invite friends to the table.',
+      ru: 'Сможет ли Робин Гуд одолеть Дракулу? Выбери героя и сыграй с друзьями или ботами в духе Unmatched.',
+      en: 'Can Robin Hood outwit Dracula? Pick a hero and take on friends or bots in a battle inspired by Unmatched.',
     },
-    coverTitle: 'AZUL', coverSubtitle: 'A MOSAIC IN THE MAKING', mark: 'III',
-  },
-  {
-    id: 'farm', url: 'https://farm.gubanov.site/',
-    title: { ru: 'Ферма «Мидоубрук»', en: 'Meadowbrook Farm' },
-    genre: { ru: 'Уютная ферма', en: 'Cozy farming' },
-    description: {
-      ru: 'Выращивай урожай, обустраивай свою ферму и заглядывай в гости к соседям с подарками. Каждый играет в своём темпе.',
-      en: 'Grow crops, make the farm your own, and bring gifts when you visit the neighbors. Take it at your own pace.',
-    },
-    coverTitle: 'MEADOWBROOK', coverSubtitle: 'A FARM OF YOUR OWN', mark: 'IV',
+    coverTitle: 'UNBREWED', coverSubtitle: '3D', mark: 'III',
   },
 ];
 
 const ru = {
-  brand: 'Игровая деда', room: 'Личная игровая комната',
+  brand: 'Игровая деда',
   title: 'Вечер свободен.', subtitle: 'Ход — за тобой.',
-  intro: 'Любимые настолки и уютная ферма. Всё готово к спокойному вечеру.',
-  collection: 'Коллекция / 2026', carousel: 'Выбор игры',
+  hint: 'Листай стрелками', mobileHint: 'Листай свайпом',
+  description: 'Гвинт, Поиск планеты X и Unbrewed 3D в браузере.',
+  carousel: 'Выбор игры',
   choose: 'Выбрать', selected: 'Выбрана', previous: 'Предыдущая игра', next: 'Следующая игра',
-  hint: 'Выбирай игру стрелками', mobileHint: 'Свайпни или нажми на стрелку', play: 'Начать партию',
-  browser: 'Прямо в браузере', noInstall: 'Без установки',
-  author: 'Собрал дед',
-  madeWith: 'Код, настолки и немного свободного времени.', language: 'Язык',
-  skip: 'К выбору игры', seo: 'Игровая деда — твой следующий ход',
+  play: 'Начать партию',
+  language: 'Язык',
+  skip: 'К выбору игры',
 };
 
 export const copy: Record<Language, typeof ru> = {
   ru,
   en: {
-    brand: 'Grandpa’s Game Room', room: 'A personal game room',
+    brand: 'Grandpa’s Game Room',
     title: 'An evening off.', subtitle: 'Your move.',
-    intro: 'Tabletop favourites and a cozy farm. Everything’s set for a quiet evening.',
-    collection: 'The collection / 2026', carousel: 'Choose a game',
+    hint: 'Use the arrow keys', mobileHint: 'Swipe to browse',
+    description: 'Play Gwent, The Search for Planet X and Unbrewed 3D in your browser.',
+    carousel: 'Choose a game',
     choose: 'Select', selected: 'Selected', previous: 'Previous game', next: 'Next game',
-    hint: 'Use the arrows to choose a game', mobileHint: 'Swipe or tap an arrow', play: 'Let’s play',
-    browser: 'In your browser', noInstall: 'No downloads',
-    author: 'Made by grandpa',
-    madeWith: 'Code, board games, and a little spare time.', language: 'Language',
-    skip: 'Skip to game selection', seo: 'Grandpa’s Game Room — your next move',
+    play: 'Let’s play',
+    language: 'Language',
+    skip: 'Skip to game selection',
   },
 };
 

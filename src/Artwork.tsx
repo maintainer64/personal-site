@@ -4,16 +4,8 @@ import type { GameId } from './data';
 const skyColors: Record<GameId, readonly [string, string]> = {
   gwent: ['#4d5d3a', '#162c22'],
   planet: ['#304459', '#101e2c'],
-  azul: ['#426486', '#13243d'],
-  farm: ['#795d39', '#26291c'],
+  unbrewed: ['#21606a', '#051624'],
 };
-
-const ceramic = [
-  { x: 81, y: 147, fill: '#cedddd', ink: '#315782' },
-  { x: 155, y: 147, fill: '#315d88', ink: '#dbdfce' },
-  { x: 81, y: 221, fill: '#4d7293', ink: '#e2d8b8' },
-  { x: 155, y: 221, fill: '#d9d5bf', ink: '#284e74' },
-];
 
 export default function Artwork(props: { game: GameId }) {
   const id = (name: string) => `${props.game}-${name}`;
@@ -73,44 +65,64 @@ export default function Artwork(props: { game: GameId }) {
           <path d="M43 185v-13h13m188 100h13v-13" stroke="#8fbdb9" />
           <text x="39" y="161" fill="#b8d1c9" font-size="5" letter-spacing="1.5">SECTOR 09</text><text x="215" y="297" fill="#b8d1c9" font-size="5" letter-spacing="1">UNKNOWN</text>
         </Match>
-        <Match when={props.game === 'azul'}>
-          <circle cx="150" cy="218" r="102" stroke="#b7d2e0" stroke-opacity=".32" />
-          <circle cx="150" cy="218" r="112" stroke="#b7d2e0" stroke-opacity=".18" stroke-dasharray="1 5" />
-          <circle cx="150" cy="218" r="78" fill="#8dbbe3" opacity=".25" filter={paint('glow')} />
-          <g transform="rotate(-12 150 218)">
-            <For each={ceramic}>{tile => <g transform={`translate(${tile.x} ${tile.y})`}>
-              <rect x="1" y="5" width="64" height="64" rx="7" fill="#142435" />
-              <rect width="64" height="64" rx="7" fill={tile.fill} stroke="#ede3c7" stroke-opacity=".7" />
-              <rect x="5" y="5" width="54" height="54" rx="5" stroke={tile.ink} stroke-opacity=".58" />
-              <path d="M32 10c4 13 13 18 22 22-11 3-17 10-22 22-5-12-11-19-22-22 9-4 18-9 22-22Z" stroke={tile.ink} stroke-width="1.6" />
-              <path d="M32 32c-12 0-17-13-10-17 6-3 9 7 10 17Zm0 0c0-12 13-17 17-10 3 6-7 9-17 10Zm0 0c12 0 17 13 10 17-6 3-9-7-10-17Zm0 0c0 12-13 17-17 10-3-6 7-9 17-10Z" fill={tile.ink} />
-              <circle cx="32" cy="32" r="2.6" fill={tile.fill} />
-            </g>}</For>
-          </g>
-          <path d="m47 160 5 7-5 7-5-7Zm206 103 5 7-5 7-5-7ZM74 306l3 4-3 4-3-4Zm149-185 3 4-3 4-3-4Z" fill="#bcd4de" />
-        </Match>
-        <Match when={props.game === 'farm'}>
-          <circle cx="150" cy="215" r="102" stroke="#e1c48a" stroke-opacity=".3" />
-          <circle cx="150" cy="215" r="113" stroke="#e1c48a" stroke-opacity=".16" stroke-dasharray="1 5" />
-          <circle cx="190" cy="169" r="34" fill="#e9bd74" opacity=".2" filter={paint('glow')} />
-          <circle cx="190" cy="169" r="26" fill="#dbba77" />
-          <path d="M36 227c37-43 68-48 100-17 25-22 64-40 128-5v82H36Z" fill="#626747" />
-          <path d="M35 250c61-32 104-43 140-16 34-12 57-9 90 9v45l-115 51L35 283Z" fill="#878457" />
-          <path d="M35 277c62-21 87-21 117-13 38-18 77-9 113 0v23l-115 52L35 283Z" fill="#725d39" />
-          <path d="M50 282c42-14 69-15 95-9m-77 18c39-13 65-12 90-7m-74 15c38-11 60-9 92-4m-74 13c38-7 61-7 90-4m-74 12c35-6 66-3 90-2" stroke="#c9a568" stroke-width="1.4" stroke-opacity=".62" />
-          <path d="m99 227 43-16 37 17v34l-37 18-43-17Z" fill="#826445" stroke="#bc9d66" />
-          <path d="m142 211 37 17v34l-37 18Z" fill="#bd905c" />
-          <path d="m89 228 27-40 44-16 31 56-12 6-26-43-31 44Z" fill="#963f32" stroke="#d29166" />
-          <path d="m116 188 44-16-7 19-31 44-33-7Z" fill="#b0674b" />
-          <path d="m154 244 16-7v19l-16 8Z" fill="#523b2b" />
-          <path d="m110 237 11 5v9l-11-5Zm19 8 9 4v9l-9-4Z" fill="#f1ce7d" />
-          <path d="M64 258v-35m158 50v-40m17 35v-24" stroke="#684c36" stroke-width="3" />
-          <path d="M52 234c-2-12 4-20 12-22 8 1 15 9 13 18-3 12-21 17-25 4Zm154 13c-1-15 8-24 16-24 9 1 16 11 13 21-5 13-23 16-29 3Zm23 9c-2-8 3-15 10-15 6 0 11 5 10 12-3 9-16 12-20 3Z" fill="#4a5f3d" stroke="#958650" />
-          <path d="M56 159c5-4 10-4 15 0 6-4 11-4 16-1m136 34c4-3 8-3 12 0 5-3 9-3 13-1" stroke="#ead4a7" stroke-linecap="round" stroke-opacity=".75" />
+        <Match when={props.game === 'unbrewed'}>
+          <Raven />
         </Match>
       </Switch>
       <path d="M77 365h146m-125 5h104" stroke="#d3c193" stroke-opacity=".4" />
       <path d="m150 377 3 4-3 4-3-4 3-4Z" fill="#e0d2ac" />
     </svg>
+  );
+}
+
+function Raven() {
+  return (
+    <g>
+      <defs>
+        <linearGradient id="moon" x2="0" y2="1">
+          <stop stop-color="#fff3c8" /><stop offset=".6" stop-color="#f1c17d" /><stop offset="1" stop-color="#bf7749" />
+        </linearGradient>
+        <linearGradient id="plumage" x1=".24" y1="0" x2=".58" y2="1">
+          <stop stop-color="#194452" /><stop offset=".42" stop-color="#061721" /><stop offset="1" stop-color="#040e1b" />
+        </linearGradient>
+        <path id="compass-point" d="M150 328l-5-6 5-22 5 22Z" fill="url(#unbrewed-gold)" />
+      </defs>
+
+      {/* Engraved dial and moon */}
+      <g stroke="#f6ce86">
+        <circle cx="150" cy="228" r="104" stroke-opacity=".45" />
+        <circle cx="150" cy="228" r="96" stroke-width="4" stroke-dasharray="1 4.0265" stroke-opacity=".7" />
+        <circle cx="150" cy="228" r="88" stroke-width="1.4" />
+        <circle cx="150" cy="228" r="82" fill="url(#moon)" />
+        <path d="M150 114v19M36 228h19m190 0h19M69 147l15 15m132 0 15-15M69 309l15-15m132 0 15 15" />
+      </g>
+      <path d="m150 110 4 13-4 8-4-8Zm-121 118 12-4 13 4-13 4Zm242 0-12-4-13 4 13 4ZM53 149l3 8 7 3-7 2-3 9-2-9-8-2 8-3Zm196 130 2 7 6 2-6 2-2 7-2-7-6-2 6-2Z" fill="#f8d28c" />
+      <path d="M71 207h88m-92 9h24m-23 28h108m-103 11h35m-23 23h125" stroke="#ffeabb" stroke-width="2" opacity=".5" />
+
+      {/* Raven in profile */}
+      <path fill="url(#plumage)" d="M44 239q-1-30 54-45 12-24 43-27 33-4 56 23l-11-5q20 17 24 37l-7-6 21 43-9-5 32 48-13-7 17 27-56-4 23 17-73-5-38-15 9-12-22 11 18-34-14 8 18-32-6 3 4-23-16-9-52 1-14 11Z" />
+      <path fill="#2e5967" d="M96 196q-39 7-50 34 12-13 43-15l25 4-18-12 12 1Z" />
+      <path d="M48 230q14-14 43-15l23 4M51 225q9-15 38-23" stroke="#7ba4a0" stroke-width="1.5" />
+      <path fill="#040e17" d="M80 209q3-5 11-3l-4 3Zm20-5 32-19 32 2-18 5 16 3-30 14-16 14Z" />
+      <path d="M103 194q15-23 47-23l-17 6q29-7 51 5-26-7-51 3l-16 6 7-6Z" fill="#468489" />
+      <path d="M119 199q8-10 23-6l-8 9-11 1Z" fill="#ef9321" />
+      <circle cx="129" cy="197" r="4" fill="#080f19" /><circle cx="131" cy="195" r="1.75" fill="#fff5d7" />
+      <path d="M114 194q12-7 30-5" stroke="#9cc2b8" stroke-width="2" />
+
+      {/* Layers of blue-green barbs catch the moonlight */}
+      <path fill="#215061" d="M158 180q29 0 44 31l-25-17 10 15-24-15 13-1Zm-5 20 21 6 28 30-29-17 7 12-30-21 16 3Zm-17 21 30 16 10 20-26-20 6 14-26-21 18 7Zm47 9 27 23 20 33-32-31 3 12Z" />
+      <path fill="#123444" d="m113 236 17 10-13 22 5-16-9 5Zm23 12 22 18-7 34-10-33-10 19Zm27 7 16 11 17 39-26-23 6 21Zm22 9 25 17 24 30-30-20 4 12Z" />
+      <path d="M159 183q18 3 31 15m-32 5 28 16m-39-5 14 9m-30 7 6 9m47-5 21 22m-32-3 16 24m-54-7-15 28m-3-27-8 11m90-5 28 26" stroke="#50a6a5" stroke-width="1.6" />
+      <path d="m185 185 16 22-5-4 20 42-5-4 26 44" stroke="#f4c17f" stroke-width="1.6" />
+
+      {/* Compass rose */}
+      <g stroke="url(#unbrewed-gold)">
+        <path d="M57 328h186m-175 6h33l11 6h76l11-6h33" />
+        <circle cx="150" cy="328" r="20" fill="#071b27" />
+        <circle cx="150" cy="328" r="15" stroke-dasharray="1 2" />
+      </g>
+      <For each={[0, 90, 180, 270]}>{angle => <use href="#compass-point" transform={`rotate(${angle} 150 328)`} />}</For>
+      <circle cx="150" cy="328" r="4" fill="#081b27" stroke="#e4bb70" />
+    </g>
   );
 }
